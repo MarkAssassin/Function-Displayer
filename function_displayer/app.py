@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 from PyQt5.QtCore import Qt, QTimer, QSize
-from PyQt5.QtGui import QFontDatabase, QKeySequence
+from PyQt5.QtGui import QFontDatabase, QIcon, QKeySequence
 from PyQt5.QtWidgets import (
     QApplication, QFrame, QHBoxLayout, QVBoxLayout, QWidget, QButtonGroup,
     QStackedWidget, QLabel, QMenu, QScrollArea, QLineEdit, QGridLayout,
@@ -126,7 +126,6 @@ class Window(QWidget):
         super().__init__()
         self.setObjectName('window')
         self.setWindowTitle('函数显示器')
-        self.setWindowIcon(icon('logo', 'white'))
         self.setMinimumSize(880, 570)
         avail = QApplication.primaryScreen().availableGeometry()
         self.resize(min(1260, avail.width()-44), min(818, avail.height()-80))
@@ -155,7 +154,7 @@ class Window(QWidget):
         bar.setFixedHeight(68)
         h = layout(bar, True, (22,0,22,0), 10)
         logo = label('')
-        logo.setPixmap(icon('logo', 'white').pixmap(QSize(35, 35)))
+        logo.setPixmap(self.windowIcon().pixmap(QSize(35, 35)))
         h.addWidget(logo)
         h.addWidget(label('函数显示器','brand'))
         h.addSpacing(44)
@@ -541,6 +540,7 @@ def create_app():
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling)
     QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps)
     app = QApplication(sys.argv)
+    app.setWindowIcon(QIcon(str(Path(__file__).resolve().parents[1] / 'images' / 'function-displayer.svg')))
     app.setStyle('Fusion')
     if app.platformName() == 'offscreen' and sys.platform == 'win32':
         for face in ['msyh.ttc','msyhbd.ttc','cambria.ttc','cambriai.ttf','segoeui.ttf']:

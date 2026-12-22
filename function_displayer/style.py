@@ -4,7 +4,6 @@ from PyQt5.QtSvg import QSvgRenderer
 from PyQt5.QtWidgets import QPushButton
 
 ICONS = {
-    'logo': '<rect x="0" y="0" width="24" height="24" rx="6" fill="#3267e8" stroke="none"/><path d="M4 15C8 15 7 6 12 6S15 18 20 18"/>',
     'curve': '<path d="M3 3v18h18M6 15c4 0 4-10 8-10s3 8 7 8"/>',
     'cube': '<path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10"/>',
     'help': '<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17h.01"/>',

@@ -2,7 +2,13 @@
 
 用 Python、PyQt5、NumPy 和 Matplotlib 实现的离线桌面程序。支持二维实函数 `y = f(x)` 和三维实函数 `z = f(x,y)`。
 
-## 启动
+## Windows 单文件版
+
+**[下载 Windows x64 版（EXE）](https://github.com/MarkAssassin/Function-Displayer/releases/latest/download/Function-Displayer-Windows-x64.exe)** · [查看发布说明与校验值](https://github.com/MarkAssassin/Function-Displayer/releases/latest)
+
+下载后双击 `Function-Displayer-Windows-x64.exe` 即可离线使用，无需安装 Python。复制到其他电脑时只需带上这一个文件。启动时程序会将内置运行库解压到系统临时目录，可能需要几秒钟。
+
+## 从源码启动
 
 安装依赖后，Windows 用户可双击 **启动函数显示器.bat**。也可以在项目目录运行 `python main.py`。
 
@@ -57,9 +63,27 @@ python -m venv .venv
 
 - [main.py](main.py) 是程序入口。
 - [function_displayer/](function_displayer/) 包含主窗口、公式编辑与计算、绘图、曲面网格、样式和函数值表。
-- [images/](images/) 存放界面预览和绘图检查截图。
+- [images/](images/) 存放应用图标、界面预览和绘图检查截图。
 - [tests/](tests/) 存放自动化测试。
+- [tools/windows.spec](tools/windows.spec) 配置 Windows 单文件打包。
+
+## 构建 Windows 单文件版
+
+在 64 位 Windows 上按上文创建虚拟环境并安装依赖，然后在项目根目录执行
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install "pyinstaller>=6.12,<7"
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm tools\windows.spec
+```
+
+成品为 `dist\Function Displayer.exe`。程序窗口和 EXE 图标共用 [SVG 源文件](images/function-displayer.svg)。
 
 ## 验证
 
 执行 `python -m unittest -v` 运行计算、数值采样和离屏界面测试。
+
+可用 PowerShell 检查打包后的图标加载、二维和三维绘图及 PNG 导出。退出码为 0 表示通过。
+
+```powershell
+(Start-Process -FilePath '.\dist\Function Displayer.exe' -ArgumentList '--self-test' -WindowStyle Hidden -Wait -PassThru).ExitCode
+```
