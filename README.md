@@ -1,26 +1,50 @@
-# Function Displayer（函数显示器）
+<p align="center">
+  <img src="images/function-displayer.svg" width="96" height="96" alt="函数显示器图标">
+</p>
 
-用 Python、PyQt5、NumPy 和 Matplotlib 实现的离线桌面程序。支持二维实函数 `y = f(x)` 和三维实函数 `z = f(x,y)`。
+<h1 align="center">Function Displayer · 函数显示器</h1>
 
-## Windows 单文件版
+<p align="center">输入公式，实时绘制二维曲线和三维曲面，查看函数值并导出图片。</p>
 
-**[下载 Windows x64 版（EXE）](https://github.com/MarkAssassin/Function-Displayer/releases/latest/download/Function-Displayer-Windows-x64.exe)** · [查看发布说明与校验值](https://github.com/MarkAssassin/Function-Displayer/releases/latest)
+<p align="center">
+  <a href="https://github.com/MarkAssassin/Function-Displayer/releases/latest/download/Function-Displayer-Windows-x64.exe"><img src="images/download-windows.svg" width="300" alt="直接下载 Windows x64 版 EXE"></a>
+</p>
 
-下载后双击 `Function-Displayer-Windows-x64.exe` 即可离线使用，无需安装 Python。复制到其他电脑时只需带上这一个文件。启动时程序会将内置运行库解压到系统临时目录，可能需要几秒钟。
+<p align="center">
+  <strong>免安装 · 离线使用 · 无需 Python</strong><br>
+  <a href="https://github.com/MarkAssassin/Function-Displayer/releases/latest">发布说明与 SHA-256 校验值</a> ·
+  <a href="#二维曲线">二维曲线</a> · <a href="#三维曲面">三维曲面</a> ·
+  <a href="#输入公式">输入公式</a> · <a href="#从源码启动">从源码启动</a>
+</p>
 
-## 从源码启动
+双击 `Function-Displayer-Windows-x64.exe` 即可启动，可能需要几秒钟。换电脑时只需复制这个文件。
 
-安装依赖后，Windows 用户可双击 **启动函数显示器.bat**。也可以在项目目录运行 `python main.py`。
+## 二维曲线
 
-在新电脑上建议使用 Python 3.11。在项目目录打开 PowerShell，依次执行
+选择 **载入示例 → 正弦与余弦**，在同一张图上比较 `sin(x)` 和 `cos(x)`。将鼠标移到曲线附近即可读取坐标，点击公式旁的彩色圆点可以隐藏或显示对应曲线。
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
-```
+![二维函数界面，蓝色正弦曲线与橙色余弦曲线叠加显示，左侧列出对应的函数值](images/preview-2d.png)
 
-启动脚本优先使用项目内的 `.venv`，否则使用系统路径中的 `python`。
+## 三维曲面
+
+切换到 **三维曲面**，选择 **载入示例 → 径向波纹**，查看 `z = sinc(sqrt(x^2+y^2))`。按住鼠标左键拖动旋转曲面，滚动滚轮缩放，按 **Ctrl+S** 保存当前视角的 PNG 图片。
+
+![三维函数界面，径向波纹曲面从黄色中心峰顶向外逐渐过渡到蓝色波谷](images/preview-3d.png)
+
+## 函数值表
+
+在左栏设置 x 起点和非零步长，即可查看 51 组数值。二维模式下，表头颜色与公式对应，隐藏的曲线不参与计算。三维模式下，可以固定 y，观察 z 随 x 的变化。
+
+点击 **复制数据** 后，可将整张表粘贴到电子表格。没有有限实数值的单元格显示为破折号，复制时留空。窗口高度不足时，点击 **展开** 即可查看表格。
+
+<details>
+<summary>查看示例 · 比较底数为 2、3 和 1/2 的对数函数</summary>
+
+在 **二维曲线 → 载入示例 → 不同底数的对数** 中，设置 x 起点为 1、步长为 1。观察表格第一行，三条曲线都经过 `(1, 0)`。
+
+![三条对数曲线在横坐标为 1 的位置相交，左侧函数值表并列显示各列数值](images/preview-log.png)
+
+</details>
 
 ## 输入公式
 
@@ -48,16 +72,34 @@ python -m venv .venv
 
 三角函数使用弧度。`pi` 和 `π` 等价。`log(x)` 是自然对数，`lg(x)` 是常用对数。`sinc(x)` 表示 sin(x)/x 在零点延拓为 1。复杂分母和指数请加括号，例如 `1/(2x)`、`2^(x+1)`。
 
-## 查看图像
+## 调整视图与导出
 
-- 二维模式可叠加六条曲线。点击彩色圆点切换可见性，拖动平移，滚轮缩放，鼠标移近曲线读取坐标。点击 **1:1** 让两轴当前单位长度相等，**适应曲线** 根据当前横轴范围估计合适的纵轴范围。
-- 三维模式每次显示一个曲面。按住鼠标左键拖动旋转，滚轮缩放。操作期间使用较稀疏的网格预览，静止后自动恢复完整网格。导出始终使用完整网格。左下方的 x、y 范围决定采样区域，z 轴自动调整。
-- 左栏的 **函数值表** 在高度足够时自动展开，也可手动展开或收起。设置 x 起点和非零步长，查看 51 组数值。二维列号和颜色对应上方的表达式，隐藏的曲线不参与计算。三维模式可固定 y 来查看 z 的变化。点击 **复制数据** 后可直接粘贴到电子表格。无有限实数值的格子显示为破折号，复制时留空。
-- 切换模式会在当前会话中保留各自的公式和坐标范围。载入示例会替换当前模式中的公式。**Ctrl+0** 恢复当前示例的初始视图，**Ctrl+S** 导出绘图区为 PNG。
+| 操作 | 二维曲线 | 三维曲面 |
+| --- | --- | --- |
+| 绘图 | 最多叠加 6 条曲线 | 每次显示 1 个曲面 |
+| 拖动 / 滚轮 | 平移 / 缩放 | 旋转 / 缩放 |
+| 调整坐标 | **1:1** 让两轴单位长度相等，**适应曲线** 自动估计纵轴范围 | 设置 x、y 的采样范围，z 轴自动调整 |
+| **Ctrl+S** | 导出绘图区为 PNG | 使用完整网格导出 PNG |
+
+切换模式时，程序会在当前会话中保留各自的公式和坐标范围。载入示例会替换当前模式中的公式。按 **Ctrl+0** 可恢复当前示例的初始视图。
+
+旋转或缩放曲面时，程序使用较稀疏的网格预览，停止操作后恢复完整网格。
 
 程序使用实数数值采样。间断点、极窄的定义域或高频振荡处可能出现缺口或失真，可缩小坐标范围检查。当前支持显式函数，不支持直接输入隐式方程、参数方程、完整 LaTeX 或 MathType 文件。
 
-[二维界面预览](images/preview-2d.png) · [对数与函数值表](images/preview-log.png) · [三维界面预览](images/preview-3d.png)
+## 从源码启动
+
+只想使用软件？[直接下载 Windows x64 免安装版](https://github.com/MarkAssassin/Function-Displayer/releases/latest/download/Function-Displayer-Windows-x64.exe)。
+
+项目使用 Python、PyQt5、NumPy 和 Matplotlib。建议使用 Python 3.11。在项目根目录打开 PowerShell，依次执行
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+安装依赖后，也可以双击 **启动函数显示器.bat**。脚本优先使用项目内的 `.venv`，否则使用系统路径中的 `python`。
 
 ## 项目结构
 
